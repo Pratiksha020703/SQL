@@ -1,0 +1,65 @@
+1. Retrieve the names of employees along with their department names(Note:-solve with inner join).
+
+2. Retrieve the names, job titles, and department names of employees who work in the "SALES" department.
+
+3. Retrieve the names of managers along with the total number of employees they manage.
+
+4.Retrieve the names of all employees along with their corresponding department names. If an employee does not belong to any department, display their name with a NULL department.(Note:-solve it using LEFT OUTER JOIN)
+
+5.Retrieve the names of all departments along with the names of employees who work in each department. If a department has no employees, display the department name with a NULL employee.
+
+6.Retrieve the names of all employees and their corresponding manager names. If an employee does not have a manager, display their name with a NULL manager.
+
+7.Retrieve the names of employees along with the names of their managers.
+
+8.Retrieve the names of employees along with their managers' job titles.
+
+9.Retrieve the names of employees along with the names and hire dates of their managers.
+
+10. Retrieve the names of employees along with the names and salaries of their managers.
+
+11.Retrieve the names of employees along with the names of their managers' departments.
+
+12. List employees who earn at list 3000 per year and are not clerks, with their name, job, annual salary, department number, and department name.
+
+13. List all employees by name and employee number along with their manager's name and employee number.
+
+14. Display the department name along with the total salary in each department.
+
+15. Display the employee name,department name of employees who earn the maximum salary and have no reporting manager.
+
+16. List all department names and locations of all "SALESMAN" managers' managers.
+
+17. List employees who work in the "RESEARCH" department and are managers.
+
+18. Display the number of employees who earn a salary less than "BLAKE's" manager.
+
+19. List employee department name and location for employees who are "CLERK" and report to "BLAKE".
+
+20. Display employee names, hire date, and commission of "FORD's" manager.
+
+21. Display employee names and department names whose salary is less than the average salary of department 30.
+
+22. Display employee names, department names, and location of employees working for "JONES".
+
+23. Display employee names and department names for employees whose names start with "S".
+
+24. List department names without any employees.
+
+25. Display employees who are receiving the same commission.
+
+26. Display all department names, irrespective of employee presence, and employee names if they work there.
+
+27. Display employee name, job, department name, and location of employees who are actual managers and work in "CHICAGO".
+
+28. List department names where employees were hired between Jan 1, 1981, and Dec 31, 1982, with salary over 1800.
+
+29. Display the 2nd least salary from the employee table.
+
+30. Display department name, location, and department number for employees with the same reporting manager.
+
+31. Display employee name along with their manager's name.
+
+32. Display employee names and department names for employees whose names start with 'S'.
+
+33. Display employees who receive the same salary.

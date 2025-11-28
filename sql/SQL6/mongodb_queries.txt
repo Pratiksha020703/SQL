@@ -1,0 +1,87 @@
+
+================== MongoDB Problems and Solutions ==================
+
+---------------------------------------------------
+1. Student Database Management
+---------------------------------------------------
+db.students.insertMany([
+    { name: "Alice", age: 20, major: "Computer Science" },
+    { name: "Bob", age: 22, major: "Mathematics" },
+    { name: "Charlie", age: 21, major: "Physics" }
+]);
+
+db.students.find();
+
+db.students.updateOne(
+    { name: "Charlie" },
+    { $set: { major: "Astronomy" } }
+);
+
+db.students.deleteOne({ name: "Bob" });
+
+db.students.find();
+
+
+---------------------------------------------------
+2. Course Database Management
+---------------------------------------------------
+db.courses.insertMany([
+    { course_id: "CS101", department: "Computer Science", credits: 3 },
+    { course_id: "MA202", department: "Mathematics", credits: 4 },
+    { course_id: "PH301", department: "Physics", credits: 3 }
+]);
+
+db.courses.find();
+
+db.courses.updateOne(
+    { course_id: "PH301" },
+    { $set: { credits: 4 } }
+);
+
+db.courses.deleteOne({ course_id: "MA202" });
+
+db.courses.find();
+
+
+---------------------------------------------------
+3. Library Book Database
+---------------------------------------------------
+db.books.insertMany([
+    { title: "1984", author: "George Orwell" },
+    { title: "To Kill a Mockingbird", author: "Harper Lee" },
+    { title: "The Great Gatsby", author: "F. Scott Fitzgerald", year: 1925 }
+]);
+
+db.books.find();
+
+db.books.updateOne(
+    { title: "The Great Gatsby" },
+    { $set: { year: 1926 } }
+);
+
+db.books.deleteOne({ title: "To Kill a Mockingbird" });
+
+db.books.find();
+
+
+---------------------------------------------------
+4. Employee Database
+---------------------------------------------------
+db.employees.insertMany([
+    { name: "John Doe", age: 30, position: "Software Engineer" },
+    { name: "Jane Smith", age: 28, position: "Marketing Manager" },
+    { name: "Emily Johnson", age: 35, position: "Data Analyst" }
+]);
+
+db.employees.find();
+
+db.employees.updateOne(
+    { name: "Emily Johnson" },
+    { $set: { position: "Senior Data Analyst" } }
+);
+
+db.employees.deleteOne({ name: "Jane Smith" });
+
+db.employees.find();
+
+====================================================================

@@ -1,0 +1,62 @@
+//Pratiksha Santosh Mahajan
+//34
+
+
+create table Client_master1(
+client_no varchar(6) primary key,
+Name varchar(20) not null,
+address1 varchar(30),
+address2 varchar(30),
+City varchar(15),
+state varchar(15),
+pincode numeric(6),
+bal_due numeric(10,2)
+);
+
+create table product_master1(
+product_no varchar (6) primary key,
+description varchar(50) not null,
+profit_percent numeric(3,2) not null,
+unit_measure varchar(10) not null,
+qty_on_hand numeric(7) not null,
+record_lvl numeric(8) not null,
+sell_price numeric(8,2) not null check(sell_price > 0),
+cost_price numeric(8,2) not null check(cost_price > 0)
+);
+
+insert into Client_master1 (client_no,Name,city,pincode,state,bal_due) values
+('C00001','Ivan Bayross','Bombay',400054,'Maharashtra',15000);
+
+insert into Client_master1 (client_no,Name,city,pincode,state,bal_due) values
+('C00002','Vandana Saitwal','Madras',780001,'Tamil Nadu',0);
+
+insert into Client_master1 (client_no,Name,city,pincode,state,bal_due) values
+('C00003','Pramada Jaguste','Bombay',400057,'Maharashtra',5000);
+
+insert into Client_master1 (client_no,Name,city,pincode,state,bal_due) values
+('C00004','Basu Navindgi','Bombay',400056,'Maharashtra',0);
+
+insert into Client_master1 (client_no,Name,city,pincode,state,bal_due) values
+('C00005', 'Ravi Sreedharan','Delhi', 100001, 'Delhi', 2000);
+
+insert into Client_master1 (client_no,Name,city,pincode,state,bal_due) values
+('C00006','Rukmini','Bombay',400050, 'Maharashtra' ,0);
+
+
+insert into product_master1 values('P00001','1.44Floppies',5,'Piece',100,20,525,500);
+
+insert into product_master1 values('P03453','Monitors',6,'Piece', 10, 3,12000,11280);
+
+insert into product_master1 values('P06734', 'Mouse', 5 ,'Piece', 20, 5, 1050, 1000);
+
+insert into product_master1 values('P07865','1.22 Floppies', 5 ,'Piece',100,20,525,500);
+
+insert into product_master1 values('P07868','Keyboards',2,'Piece', 10, 3, 3150, 3050);
+
+insert into product_master1 values('P07885','CD Drive',2.5,'Piece', 10, 3, 5250, 5100);
+
+insert into product_master1 values('P07965','540 HDD',4,'Piece',10,3,8400,8000);
+
+insert into product_master1 values('P07975','1.44 Drive',5,'Piece',10, 3 ,1050,1000);
+
+insert into product_master1 values('P08865','1.22 Drive',5,'Piece',2,3,1050,1000)

@@ -1,0 +1,56 @@
+1.display the name of employee whos name end with 'R'
+
+
+2.display name of employee whose name  contains A at second place
+
+3.display name of employee whose name contains 'I' at second last place
+
+
+4.Display the name of employee whose name start with 'A';
+ 
+
+5.Display name of employee whoose name contains 'A' anywhere in the name
+ 
+
+6.Display the name of employee whose name ends with  IN
+ 
+
+7.Display the name of employee whose name ends with LEN
+ 
+
+8.List the name of employees whose name has 4 characters.
+ 
+
+9.List the name of employees whose job has 7 characters
+ 
+
+10.List the employees whose job is having last 3 characters as 'MAN'.
+ 
+
+11.List employees whose job is having first 3 characters as 'MAN'.
+   
+
+12.Display all the names whose name is having exactly one 'L'.
+   
+
+13.Display department names which contain letter 'O' in it.
+   
+
+14.Display the output as shown below for all records in emp table,
+
+
+15.Calculate number of L's in the string 'HELLLLL'.
+   
+
+16.Display all the employees whose job contains the string 'MAN'.
+ 
+
+17.Display all the employees whose job starts with the string 'MAN'.
+   
+
+18.Display all the employees whose job ends with the string 'MAN'.
+   
+
+19.Display the result from emp table as shown:
+
+20.Display the first 3 characters of ename in lowercase and the rest in uppercase.

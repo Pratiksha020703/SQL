@@ -1,0 +1,118 @@
+Q.1
+mysql> select empno,ename from emp
+    -> where deptno = 30;
+
+Q.2
+mysql> select ename,empno,deptno from emp
+    -> where job = 'Clerk';
+
+Q.3
+mysql> select deptno,ename,job from emp
+    -> where deptno >= 20;
+
+Q.4
+mysql> select ename,sal,comm from emp
+    -> where comm > sal;
+
+Q.5
+mysql> select ename,sal,comm from emp
+    -> where comm > (sal*0.6);
+
+Q.6
+mysql> select ename,sal,comm from emp
+    -> where comm > (sal*0.5);
+
+Q.7
+mysql> select ename,job,sal from emp
+    -> where deptno = 20 and sal > 2000;
+
+Q.8
+mysql> select ename,job,sal,deptno from emp
+    -> where job = 'salesman' and deptno =30 and sal >= 1500;
+
+Q.9
+mysql> select ename,job from emp
+    -> where job = 'president' or job = 'manager';
+
+Q.10
+mysql> select ename,job from emp
+    -> where job = 'Manager' and deptno != 30;
+
+Q.11
+mysql> select ename,job,deptno from emp
+    -> where job in ('manager','clerk') and deptno = 10;
+
+Q.12
+mysql> select ename,job,deptno from emp
+    -> where job = 'manager' or (job = 'clerk' and deptno = 10);
+
+Q.13
+mysql> select ename,job,deptno from emp
+    -> where (job = 'manager' and deptno =10) or (job = 'clerk' and deptno = 20);
+
+Q.14
+mysql> select ename,job,deptno from emp
+    -> where (job = 'manager' and deptno =10) or (job = 'clerk' and deptno = 20);
+
+Q.15
+mysql> select ename,job,deptno from emp
+    -> where job not in ('manager','clerk') and sal >= 2000;
+
+Q.16
+mysql> select ename from emp
+    -> where deptno = 20 and job not in ('manager','clerk');
+
+Q.17
+mysql> select * from emp
+    -> where sal between 1200 and 1400;
+
+Q.18
+mysql> select * from emp
+    -> where job = 'clerk' or job = 'analyst' or job = 'salesman';
+
+Q.19
+mysql> select * from emp
+    -> where job not in ('analyst','clerk','salesman');
+
+Q.20
+mysql> select * from emp
+    -> where comm is null;
+
+Q.21
+mysql> select * from emp
+    -> where comm = 0;
+
+Q.22
+mysql> select job from emp
+    -> where comm is not null and comm > 0;
+
+Q.23
+mysql> select * from emp
+    -> where (comm = 0 or comm is null) or (comm < 100);
+
+Q.24
+mysql> select ename,(sal+ifnull(comm,250)) as net_earn from emp;
+
+Q.25
+mysql> select ename,(sal+ifnull(comm,250)) as total_earning from emp
+    -> where (sal+ifnull(comm,0)) > 2000;
+
+Q.26
+mysql> select ename from emp
+    -> where ename like 'M%';
+
+Q.27
+mysql> select ename from emp
+    -> where ename like '%M';
+
+Q.28
+mysql> select ename from emp
+    -> where ename like '%M%';
+
+Q.29
+mysql> select ename from emp
+    -> where ename like '___H';
+
+Q.30
+mysql> select ename from emp
+    -> where ename like '___N%';

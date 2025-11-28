@@ -1,0 +1,135 @@
+0. Create a function CalculateExperience(empno) to return an employee's experience in years using hiredate.
+
+
+1. Function to Calculate Annual Salary by Employee Name
+
+
+2. Function to Calculate Annual Salary by Employee Number
+
+3. Function to Calculate Total Salary by Employee Name
+
+
+4. Function to Calculate Total Salary by Employee Number
+
+
+5. Function to Calculate Bonus by Employee Name Based on Job Title
+
+
+6. Function to Calculate Total Earnings by Department (Salary + Commission)
+
+
+7. Function to Calculate Net Salary After 5% Tax Deduction by Employee Number
+
+
+8. Function to Calculate Overtime Pay
+
+
+9. Function to Calculate Average Salary of All Employees
+
+
+=================================================================================
+
+Stored Procedures
+---------------------------------------------------------------------------------
+10. Procedure to Get Employee Details by Employee Number
+
+
+
+11. Procedure to Get Employee Details by Department Number
+
+
+
+12. Procedure to Get Manager Details
+
+
+13. Procedure to Get Employee Count by Department
+
+
+14. Procedure to Update Employee Salary
+
+
+
+15. Procedure to Update Manager Salary by 10%
+
+
+16. Procedure to Get Total Salary by Employee Name
+
+
+17. Procedure to Get Salary, Hire Date, and Dept No by Employee Name
+
+
+18. Procedure to Update Employee Salary by Employee Name
+
+
+19. Procedure to Display Name 10 Times
+
+
+20. Procedure to Display First 10 Odd Numbers
+
+
+21. Procedure to Display Multiples of 5
+
+
+22. Procedure to Display Even Numbers between 20 and 40
+
+
+23. Procedure to Assign Commission to Salespersons Without It
+
+
+
+24. Procedure to Get Employee Details by Employee Number
+
+
+25. Procedure to Update Commission by Employee Number
+
+
+
+26. Procedure to Display Employee Hierarchy
+
+
+27. Procedure to Get Salary, Hire Date, and Dept No by Employee Name
+
+
+28. Procedure to Display a Countdown Using REPEAT UNTIL
+
+Write a stored procedure named Countdown that accepts an integer start_number and displays a countdown from start_number to 1. Use the REPEAT...UNTIL structure.
+
+
+29. Procedure to Check if a Number is Even or Odd Using IF THEN Statement
+
+Write a stored procedure named CheckEvenOdd that accepts an integer number and checks if it is even or odd. Print Even if the number is even and Odd if it is odd. Use the IF...THEN...ELSE structure.
+
+
+30. Procedure to Calculate the Factorial of a Number Using LOOP and LEAVE
+
+Write a stored procedure named CalculateFactorial that accepts an integer n and calculates the factorial of n. Use a LOOP structure to perform the calculation. Exit the loop when the factorial calculation is complete using LEAVE.
+
+
+31. Procedure to Sum First N Odd Numbers Using WHILE Loop
+
+Write a stored procedure named SumOddNumbers that accepts an integer n and calculates the sum of the first n odd numbers. Use a WHILE loop to iterate through and sum the odd numbers.
+
+
+32. Procedure to Print Multiples of 3 Up to a Specified Limit Using REPEAT and IF THEN
+
+Write a stored procedure named PrintMultiplesOfThree that accepts an integer limit and prints all multiples of 3 up to the limit. Use REPEAT...UNTIL and an IF THEN condition to check if a number is a multiple of 3.
+
+
+
+33. Procedure to Print Fibonacci Sequence Up to a Specified Limit Using LOOP
+
+Write a stored procedure named PrintFibonacci that accepts an integer limit and prints the Fibonacci sequence up to that limit. Use LOOP with an IF THEN condition to control the loop.
+
+34. Procedure to Print Numbers from 1 to N with WHILE Loop and IF THEN to Check for Divisibility by 5
+
+Write a stored procedure named PrintDivisibleByFive that accepts an integer n and prints all numbers from 1 to n that are divisible by 5. Use a WHILE loop and IF THEN to check divisibility.
+
+
+
+35. Procedure to Print Powers of 2 Up to a Specified Limit Using REPEAT Loop and LEAVE
+
+Write a stored procedure named PrintPowersOfTwo that accepts an integer limit and prints powers of 2 (2, 4, 8, etc.) up to limit. Use REPEAT...UNTIL and LEAVE to control the loop.
+
+
+
+36.Create a stored procedure GetDepartmentsByAverageSalary that takes a minimum salary as input and returns departments with an average salary equal to or above this amount.

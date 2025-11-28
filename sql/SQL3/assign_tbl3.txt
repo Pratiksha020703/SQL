@@ -1,0 +1,32 @@
+//Pratiksha Santosh Mahajan
+//34
+
+
+create table Customer_master(
+cust_no varchar(6) primary key,
+Name varchar(20) not null,
+address1 varchar(30),
+address2 varchar(30),
+City varchar(15) check(City in ('Pune','Mum','Nasik')),
+state varchar(15) not null check(state like 'mah%'),
+pincode varchar(6),
+Mobile_no varchar(20) unique
+);
+
+insert into Customer_master (cust_no, Name, City, state, pincode, Mobile_no) values
+('C00001', 'Tia Pinto', 'Pune', 'Maharashtra', '400054', '12345678'),
+('C00002', 'Carol Fernandez', 'Mum', 'Maharashtra', '400056', '54545454');
+
+insert into Customer_master (cust_no, Name, City, state, pincode, Mobile_no) values
+('C00003', 'Rohan Deshmukh', 'Nasik', 'Maharashtra', '400003', '9876543210'),
+('C00004', 'Sneha Kulkarni','Pune', 'Maharashtra', '411045', '8765432109'),
+('C00005', 'Krushna Shinde', 'Mum', 'Maharashtra', '400001', '7654321098'),
+('C00006', 'Aditi Jadhav', ''Nasik, 'Maharashtra', '400003', '5794321098'),
+('C00007', 'Aathrav Raut', 'Mum', 'Maharashtra', '400001', '3594321098');
+
+update Customer_master
+set Name = 'Rita',city = 'Nasik'
+where cust_no = 'C00002';
+
+delete from Customer_master
+where cust_no = 'C00002';

@@ -1,0 +1,99 @@
+Q.1 Display the name of employee whose name ends with 'R'
+
+select ename from emp
+where substr(ename,-1,1) = 'R';
+
+Q.2 Display name of employee whose name contains 'A' at second place
+
+select ename from emp
+where instr(ename,'A') = 2;
+
+Q.3 Display name of employee whose name contains 'I' at second last place
+
+select ename from emp
+where substr(ename,-2,1) = 'I';
+
+Q.4 Display the name of employee whose name starts with 'A'
+
+select ename from emp
+where substr(ename,1,1) = 'A';
+
+Q.5 Display name of employee whose name contains 'A' anywhere
+
+select ename from emp
+where instr(ename,'A');
+
+Q.6 Display the name of employee whose name ends with 'IN'
+
+select ename from emp
+where substr(ename,-2,2) = 'IN';
+
+Q.7 Display the name of employee whose name ends with 'LEN'
+
+select ename from emp
+where substr(ename,-3,3) = 'LEN';
+
+Q.8 List the name of employees whose name has 4 characters
+
+select ename from emp
+where length(ename) = 4;
+
+Q.9 List the name of employees whose job has 7 characters
+
+select job from emp
+where length(job) = 7;
+
+Q.10 List employees whose job has last 3 characters as 'MAN'
+
+select ename,job from emp
+where substr(job,-3,3) = 'MAN';
+
+Q.11 List employees whose job has first 3 characters as 'MAN'
+
+select ename,job from emp
+where substr(job,1,3) = 'MAN';
+
+Q.12 Display all the names whose name is having exactly one 'L'
+
+select ename from emp
+where length(ename) - length(replace(ename,'L','')) = 1;
+
+Q.13 Display department names which contain letter 'O' in it
+
+select dname from dept
+where instr(dname,'O');
+
+Q.14 Display the output as shown below for all records in emp table
+
+select concat(ename,' working as a ',job,' earns ',sal,' in deptno ',deptno) as details
+from emp;
+
+Q.15 Calculate number of L's in the string 'HELLLLL'
+
+select length('HELLLLL') - length(replace('HELLLLL','L','')) as L_count;
+
+Q.16 Display all the employees whose job contains the string 'MAN'
+
+select ename,job from emp
+where instr(job,'MAN');
+
+Q.17 Display all the employees whose job starts with the string 'MAN'
+
+select ename,job from emp
+where substr(job,1,3) = 'MAN';
+
+Q.18 Display all the employees whose job ends with the string 'MAN'
+
+select ename,job from emp
+where substr(job,-3,3) = 'MAN';
+
+Q.19 Display the result from emp table as shown
+
+select ename, (select dname from dept where dept.deptno = emp.deptno) as department_name,
+       (select loc from dept where dept.deptno = emp.deptno) as department_loc
+from emp;
+
+Q.20 Display the first 3 characters of ename in lowercase and rest in uppercase
+
+select concat(lower(substr(ename,1,3)), upper(substr(ename,4))) as formatted_name
+from emp;

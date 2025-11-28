@@ -1,0 +1,68 @@
+SQL Queries for EMP & DEPT tables
+
+1. SELECT e.ename, d.dname FROM emp e INNER JOIN dept d ON e.deptno = d.deptno;
+
+2. SELECT e.ename, e.job, d.dname FROM emp e INNER JOIN dept d ON e.deptno = d.deptno WHERE d.dname = 'SALES';
+
+3. SELECT m.ename AS manager_name, COUNT(e.empno) AS no_of_employees FROM emp e JOIN emp m ON e.mgr = m.empno GROUP BY m.ename;
+
+4. SELECT e.ename, d.dname FROM emp e LEFT JOIN dept d ON e.deptno = d.deptno;
+
+5. SELECT d.dname, e.ename FROM dept d LEFT JOIN emp e ON d.deptno = e.deptno;
+
+6. SELECT e.ename AS employee, m.ename AS manager FROM emp e LEFT JOIN emp m ON e.mgr = m.empno;
+
+7. SELECT e.ename, m.ename AS manager FROM emp e JOIN emp m ON e.mgr = m.empno;
+
+8. SELECT e.ename, m.job AS manager_job FROM emp e LEFT JOIN emp m ON e.mgr = m.empno;
+
+9. SELECT e.ename, m.ename AS manager, m.hiredate FROM emp e LEFT JOIN emp m ON e.mgr = m.empno;
+
+10. SELECT e.ename, m.ename AS manager, m.sal AS manager_salary FROM emp e LEFT JOIN emp m ON e.mgr = m.empno;
+
+11. SELECT e.ename, m.ename AS manager, d.dname AS manager_dept FROM emp e LEFT JOIN emp m ON e.mgr = m.empno LEFT JOIN dept d ON m.deptno 
+= d.deptno;
+
+12. SELECT e.ename, e.job, (e.sal*12) AS annual_salary, e.deptno, d.dname FROM emp e JOIN dept d ON e.deptno = d.deptno WHERE (e.sal*12) >= 3000 AND e.job <> 'CLERK';
+
+13. SELECT e.ename AS employee, e.empno AS emp_no, m.ename AS manager, m.empno AS mgr_no FROM emp e LEFT JOIN emp m ON e.mgr = m.empno;
+
+14. SELECT d.dname, SUM(e.sal) AS total_salary FROM dept d LEFT JOIN emp e ON d.deptno = e.deptno GROUP BY d.dname;
+
+15. SELECT e.ename, d.dname FROM emp e JOIN dept d ON e.deptno = d.deptno WHERE e.sal = (SELECT MAX(sal) FROM emp) AND e.mgr IS NULL;
+
+16. SELECT d.dname, d.loc FROM emp e JOIN emp m ON e.mgr = m.empno JOIN emp mm ON m.mgr = mm.empno JOIN dept d ON mm.deptno = d.deptno WHERE e.job = 'SALESMAN';
+
+17. SELECT e.ename FROM emp e JOIN dept d ON e.deptno = d.deptno WHERE d.dname = 'RESEARCH' AND e.empno IN (SELECT DISTINCT mgr FROM emp WHERE mgr IS NOT NULL);
+
+18. SELECT COUNT(*) FROM emp WHERE sal < (SELECT sal FROM emp WHERE empno = (SELECT mgr FROM emp WHERE ename='BLAKE'));
+
+19. SELECT d.dname, d.loc FROM emp e JOIN dept d ON e.deptno=d.deptno WHERE e.job='CLERK' AND e.mgr = (SELECT empno FROM emp WHERE ename='BLAKE');
+
+20. SELECT e.ename, e.hiredate, e.comm FROM emp e WHERE e.empno = (SELECT mgr FROM emp WHERE ename='FORD');
+
+21. SELECT e.ename, d.dname FROM emp e JOIN dept d ON e.deptno=d.deptno WHERE sal < (SELECT AVG(sal) FROM emp WHERE deptno=30);
+
+22. SELECT e.ename, d.dname, d.loc FROM emp e JOIN emp m ON e.mgr = m.empno JOIN dept d ON e.deptno=d.deptno WHERE m.ename='JONES';
+
+23. SELECT e.ename, d.dname FROM emp e JOIN dept d ON e.deptno=d.deptno WHERE e.ename LIKE 'S%';
+
+24. SELECT d.dname FROM dept d LEFT JOIN emp e ON d.deptno=e.deptno WHERE e.empno IS NULL;
+
+25. SELECT e1.ename, e1.comm FROM emp e1 JOIN emp e2 ON e1.comm=e2.comm AND e1.empno<>e2.empno;
+
+26. SELECT d.dname, e.ename FROM dept d LEFT JOIN emp e ON d.deptno=e.deptno;
+
+27. SELECT e.ename, e.job, d.dname, d.loc FROM emp e JOIN dept d ON e.deptno=d.deptno WHERE d.loc='CHICAGO' AND e.empno IN (SELECT DISTINCT mgr FROM emp);
+
+28. SELECT DISTINCT d.dname FROM emp e JOIN dept d ON e.deptno=d.deptno WHERE e.hiredate BETWEEN '1981-01-01' AND '1982-12-31' AND e.sal > 1800;
+
+29. SELECT MIN(sal) AS second_lowest_salary FROM emp WHERE sal > (SELECT MIN(sal) FROM emp);
+
+30. SELECT d.dname, d.loc, e.deptno FROM emp e JOIN dept d ON e.deptno=d.deptno WHERE e.mgr IN (SELECT mgr FROM emp GROUP BY mgr HAVING COUNT(*)>1);
+
+31. SELECT e.ename AS employee, m.ename AS manager FROM emp e LEFT JOIN emp m ON e.mgr=m.empno;
+
+32. SELECT e.ename, d.dname FROM emp e JOIN dept d ON e.deptno=d.deptno WHERE e.ename LIKE 'S%';
+
+33. SELECT e1.ename, e1.sal FROM emp e1 JOIN emp e2 ON e1.sal=e2.sal AND e1.empno<>e2.empno;

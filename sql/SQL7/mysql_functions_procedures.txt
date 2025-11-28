@@ -1,0 +1,212 @@
+MYSQL FUNCTIONS & STORED PROCEDURES
+
+===================== FUNCTIONS =====================
+
+0. Experience Function
+CREATE FUNCTION CalculateExperience(empno INT)
+RETURNS INT
+DETERMINISTIC
+RETURN TIMESTAMPDIFF(YEAR, (SELECT hiredate FROM emp WHERE empno=empno), CURDATE());
+
+1. Annual Salary by Name
+CREATE FUNCTION AnnualSalaryByName(ename VARCHAR(30))
+RETURNS DECIMAL(10,2)
+RETURN (SELECT sal*12 FROM emp WHERE ename=ename);
+
+2. Annual Salary by Emp No
+CREATE FUNCTION AnnualSalaryByEmpNo(empno INT)
+RETURNS DECIMAL(10,2)
+RETURN (SELECT sal*12 FROM emp WHERE empno=empno);
+
+3. Total Salary by Name
+CREATE FUNCTION TotalSalaryByName(ename VARCHAR(30))
+RETURNS DECIMAL(10,2)
+RETURN (SELECT sal+IFNULL(comm,0) FROM emp WHERE ename=ename);
+
+4. Total Salary by Emp No
+CREATE FUNCTION TotalSalaryByEmpNo(empno INT)
+RETURNS DECIMAL(10,2)
+RETURN (SELECT sal+IFNULL(comm,0) FROM emp WHERE empno=empno);
+
+5. Bonus Based on Job Title
+CREATE FUNCTION BonusByName(ename VARCHAR(30))
+RETURNS DECIMAL(10,2)
+RETURN CASE (SELECT job FROM emp WHERE ename=ename)
+    WHEN 'MANAGER' THEN 5000
+    WHEN 'CLERK' THEN 2000
+    WHEN 'SALESMAN' THEN 3000
+    ELSE 1000 END;
+
+6. Total Earnings Dept
+CREATE FUNCTION TotalEarningsDept(deptno INT)
+RETURNS DECIMAL(10,2)
+RETURN (SELECT SUM(sal+IFNULL(comm,0)) FROM emp WHERE deptno=deptno);
+
+7. Net Salary After 5% Tax
+CREATE FUNCTION NetSalary(empno INT)
+RETURNS DECIMAL(10,2)
+RETURN (SELECT sal*0.95 FROM emp WHERE empno=empno);
+
+8. Overtime Pay
+CREATE FUNCTION OvertimePay(empno INT, hours INT, rate DECIMAL(10,2))
+RETURNS DECIMAL(10,2)
+RETURN hours*rate;
+
+9. Average Salary
+CREATE FUNCTION AverageSalary()
+RETURNS DECIMAL(10,2)
+RETURN (SELECT AVG(sal) FROM emp);
+
+
+==================== STORED PROCEDURES ====================
+
+10. Employee by Emp No
+CREATE PROCEDURE GetEmpDetails(IN id INT)
+SELECT * FROM emp WHERE empno=id;
+
+11. Employee by Dept No
+CREATE PROCEDURE GetEmpByDept(IN id INT)
+SELECT * FROM emp WHERE deptno=id;
+
+12. Manager Details
+CREATE PROCEDURE GetManagers()
+SELECT * FROM emp WHERE job='MANAGER';
+
+13. Emp Count by Dept
+CREATE PROCEDURE EmpCountDept()
+SELECT deptno, COUNT(*) FROM emp GROUP BY deptno;
+
+14. Update Salary
+CREATE PROCEDURE UpdateSalary(IN id INT, IN amount INT)
+UPDATE emp SET sal=amount WHERE empno=id;
+
+15. Update Manager Salary 10%
+CREATE PROCEDURE UpdateMgrSalary()
+UPDATE emp SET sal=sal*1.10 WHERE job='MANAGER';
+
+16. Total Salary
+CREATE PROCEDURE TotalSalary(IN name VARCHAR(30))
+SELECT sal+IFNULL(comm,0) FROM emp WHERE ename=name;
+
+17. Salary, HireDate, DeptNo
+CREATE PROCEDURE SalHireDept(IN name VARCHAR(30))
+SELECT sal, hiredate, deptno FROM emp WHERE ename=name;
+
+18. Update Salary By Name
+CREATE PROCEDURE UpdateSalaryByName(IN name VARCHAR(30), IN amount INT)
+UPDATE emp SET sal=amount WHERE ename=name;
+
+19. Print Name 10 Times
+CREATE PROCEDURE PrintName(IN name VARCHAR(30))
+BEGIN
+DECLARE i INT DEFAULT 1;
+WHILE i<=10 DO SELECT name; SET i=i+1; END WHILE;
+END;
+
+20. First 10 Odd Numbers
+CREATE PROCEDURE OddNumbers()
+BEGIN
+DECLARE i INT DEFAULT 1;
+WHILE i<=19 DO SELECT i; SET i=i+2; END WHILE;
+END;
+
+21. Multiples of 5
+CREATE PROCEDURE Mult5()
+BEGIN
+DECLARE i INT DEFAULT 5;
+WHILE i<=50 DO SELECT i; SET i=i+5; END WHILE;
+END;
+
+22. Even Numbers 20-40
+CREATE PROCEDURE Even20to40()
+BEGIN
+DECLARE i INT DEFAULT 20;
+WHILE i<=40 DO IF i%2=0 THEN SELECT i; END IF; SET i=i+1; END WHILE;
+END;
+
+23. Assign Commission
+CREATE PROCEDURE AssignComm()
+UPDATE emp SET comm=1000 WHERE job='SALESMAN' AND comm IS NULL;
+
+24. Employee Details by Emp No
+CREATE PROCEDURE EmpNoDetails(IN id INT)
+SELECT * FROM emp WHERE empno=id;
+
+25. Update Commission
+CREATE PROCEDURE UpdateComm(IN id INT, IN val INT)
+UPDATE emp SET comm=val WHERE empno=id;
+
+26. Employee Hierarchy
+CREATE PROCEDURE EmpHierarchy()
+SELECT e.ename AS Employee, m.ename AS Manager FROM emp e LEFT JOIN emp m ON e.mgr=m.empno;
+
+27. Salary, HireDate, Dept (duplicate requested)
+same as (17)
+
+28. COUNTDOWN
+CREATE PROCEDURE Countdown(IN start_no INT)
+BEGIN
+repeat 
+ SELECT start_no; 
+ SET start_no=start_no-1; 
+UNTIL start_no=0 END repeat; 
+END;
+
+29. Even/Odd Checker
+CREATE PROCEDURE CheckEvenOdd(IN num INT)
+BEGIN
+IF num % 2 = 0 THEN SELECT "Even"; ELSE SELECT "Odd"; END IF;
+END;
+
+30. Factorial Using Loop
+CREATE PROCEDURE CalculateFactorial(IN n INT)
+BEGIN
+DECLARE i INT DEFAULT 1; DECLARE f INT DEFAULT 1;
+factorial_loop: LOOP SET f=f*i; SET i=i+1; 
+IF i>n THEN LEAVE factorial_loop; END IF; END LOOP; 
+SELECT f;
+END;
+
+31. Sum N Odd Numbers
+CREATE PROCEDURE SumOddNumbers(IN n INT)
+BEGIN
+DECLARE i INT DEFAULT 1; DECLARE count INT DEFAULT 0; DECLARE sum INT DEFAULT 0;
+WHILE count<n DO SET sum=sum+i; SET i=i+2; SET count=count+1; END WHILE; SELECT sum;
+END;
+
+32. Multiples of 3
+CREATE PROCEDURE PrintMultiplesOfThree(IN limit_no INT)
+BEGIN
+DECLARE i INT DEFAULT 1;
+repeat IF i%3=0 THEN SELECT i; END IF; SET i=i+1;
+UNTIL i>limit_no END repeat;
+END;
+
+33. Fibonacci
+CREATE PROCEDURE PrintFibonacci(IN limit INT)
+BEGIN
+DECLARE a INT DEFAULT 0; DECLARE b INT DEFAULT 1; DECLARE c INT;
+LOOP
+IF a>limit THEN LEAVE; END IF; 
+SELECT a; SET c=a+b; SET a=b; SET b=c;
+END LOOP;
+END;
+
+34. Divisible by 5
+CREATE PROCEDURE PrintDivisibleByFive(IN n INT)
+BEGIN DECLARE i INT DEFAULT 1;
+WHILE i<=n DO IF i%5=0 THEN SELECT i; END IF; SET i=i+1; END WHILE;
+END;
+
+35. Powers of 2
+CREATE PROCEDURE PrintPowersOfTwo(IN limit INT)
+BEGIN DECLARE p INT DEFAULT 2;
+repeat SELECT p; SET p=p*2;
+UNTIL p>limit END repeat; END;
+
+36. Departments with Avg Salary >= input
+CREATE PROCEDURE GetDepartmentsByAverageSalary(IN min_sal INT)
+SELECT deptno, AVG(sal) FROM emp GROUP BY deptno HAVING AVG(sal)>=min_sal;
+
+
+================ END OF FILE ================

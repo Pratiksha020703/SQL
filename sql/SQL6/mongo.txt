@@ -1,0 +1,42 @@
+Problem Statement
+1.Manage a university's student database using MongoDB. Perform the following tasks:
+
+Insert three records: Alice (20, Computer Science), Bob (22, Mathematics), Charlie (21, Physics).
+Retrieve and display all records.
+Update Charlie's major to "Astronomy".
+Delete Bob's record and verify that the remaining records are accurate.
+
+================================================================================================
+
+
+2.Manage a university's course database using MongoDB. Perform the following tasks:
+
+Insert three course records:
+CS101 (Computer Science, 3 credits)
+MA202 (Mathematics, 4 credits)
+PH301 (Physics, 3 credits).
+Retrieve and display all course records.
+Update the credits for "PH301" to 4 credits in the courses collection.
+Delete the course record for MA202 and verify that the remaining records are accurate.
+
+================================================================================================
+3.Manage a library's book database using MongoDB. Perform the following tasks:
+
+Insert three book records:
+"1984" by George Orwell
+"To Kill a Mockingbird" by Harper Lee
+"The Great Gatsby" by F. Scott Fitzgerald.
+Retrieve and display all book records.
+Update the publication year of "The Great Gatsby" to 1926.
+Delete the record for "To Kill a Mockingbird" and verify that the other records remain intact.
+================================================================================================
+4.Manage a company's employee database using MongoDB. Perform the following tasks:
+
+Insert three employee records:
+John Doe (30, Software Engineer)
+Jane Smith (28, Marketing Manager)
+Emily Johnson (35, Data Analyst).
+Retrieve and display all employee records.
+Update Emily Johnson’s position to "Senior Data Analyst".
+Delete Jane Smith's record and ensure that the remaining records are accurate.
+================================================================================================

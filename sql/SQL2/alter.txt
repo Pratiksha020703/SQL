@@ -1,0 +1,47 @@
+Q.1
+
+create table Salary(
+Empno numeric(3),
+Ename varchar(20),
+Hiredate date,
+Sal numeric(10,2)
+);
+
+Q.2
+
+insert into Salary(Empno, Ename, Hiredate, Sal) values
+(101,'Ram','2025-04-05',45000),
+(102,'Sham','2025-03-25',55000),
+(103,'Shanti','2025-02-09',65000),
+(104,'Prerana','2025-12-12',46000),
+(105,'Neha','2025-07-27',47000);
+
+Q.3
+
+alter table Salary
+add Commission numeric(10,2);
+
+Q.4
+
+alter table Salary
+add Manager varchar(44) after Ename;
+
+Q.5
+
+alter table Salary
+change column Empno int primary key;
+
+Q.6
+
+alter table Salary
+modify column Ename varchar(40);
+
+Q.7
+
+alter table Salary
+rename column Hiredate to DOJ;
+
+Q.8
+
+alter table Salary
+rename to old_salary;
